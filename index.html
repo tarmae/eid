@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نامەی تایبەتی جەژنی قوربانی | Den Design</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Kurdish / Arabic Calligraphic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: "#FDFBF7",
+            lavender: "#E8E5FA",
+            lavenderSoft: "#F2F0FF",
+            gold: "#D4AF37",
+            ink: "#312B24",
+            muted: "#7A7168",
+            cream: "#FFFDF9"
+          },
+          fontFamily: {
+            nastaliq: ['"Noto Nastaliq Urdu"', "serif"],
+            amiri: ['"Amiri"', "serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ivory: #FDFBF7;
+      --lavender: #E8E5FA;
+      --lavender-soft: #F2F0FF;
+      --gold: #D4AF37;
+      --ink: #312B24;
+      --muted: #7A7168;
+      --cream: #FFFDF9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(232, 229, 250, 0.95), transparent 34%),
+        radial-gradient(circle at 85% 20%, rgba(255, 248, 225, 0.9), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(232, 229, 250, 0.55), transparent 36%),
+        linear-gradient(180deg, #FDFBF7 0%, #FFFDF9 100%);
+      color: var(--ink);
+      font-family: "Amiri", serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 0%, transparent 78%);
+      z-index: -2;
+    }
+
+    .gold-text {
+      background: linear-gradient(
+        135deg,
+        #9E7B16 0%,
+        #D4AF37 34%,
+        #F2D978 52%,
+        #B98C1D 72%,
+        #8D6814 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .soft-card {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(253, 251, 247, 0.86)),
+        radial-gradient(circle at top right, rgba(232, 229, 250, 0.65), transparent 45%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow:
+        0 28px 70px rgba(70, 55, 35, 0.10),
+        0 10px 35px rgba(158, 123, 22, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .envelope-button {
+      position: relative;
+      isolation: isolate;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 253, 249, 0.9)),
+        radial-gradient(circle at top, rgba(232, 229, 250, 0.95), transparent 60%);
+      box-shadow:
+        0 22px 55px rgba(120, 100, 65, 0.13),
+        0 8px 24px rgba(212, 175, 55, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+      animation: softFloat 4.2s ease-in-out infinite;
+    }
+
+    .envelope-button:active {
+      transform: scale(0.97);
+    }
+
+    .envelope-button:hover {
+      border-color: rgba(212, 175, 55, 0.46);
+      box-shadow:
+        0 26px 65px rgba(120, 100, 65, 0.16),
+        0 10px 30px rgba(212, 175, 55, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .envelope-icon {
+      width: 72px;
+      height: 48px;
+      margin: 0 auto 18px;
+      position: relative;
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(232, 229, 250, 0.45));
+      box-shadow:
+        0 12px 24px rgba(212, 175, 55, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .envelope-icon::before,
+    .envelope-icon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      border-top: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .envelope-icon::before {
+      right: 0;
+      transform-origin: top right;
+      transform: skewY(-34deg);
+      border-right: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 0 14px 0 0;
+    }
+
+    .envelope-icon::after {
+      left: 0;
+      transform-origin: top left;
+      transform: skewY(34deg);
+      border-left: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px 0 0 0;
+    }
+
+    .cover-hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(1.02);
+      pointer-events: none;
+    }
+
+    .letter-hidden {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      pointer-events: none;
+    }
+
+    .letter-show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .crescent {
+      position: absolute;
+      top: 46px;
+      left: 28px;
+      width: 74px;
+      height: 74px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      box-shadow: 0 12px 38px rgba(212, 175, 55, 0.13);
+      opacity: 0.82;
+    }
+
+    .crescent::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 19px;
+      width: 74px;
+      height: 74px;
+      border-radius: 999px;
+      background: var(--ivory);
+    }
+
+    .floral-line {
+      width: 150px;
+      height: 18px;
+      position: relative;
+      margin-inline: auto;
+    }
+
+    .floral-line::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: 1px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.32),
+        rgba(212, 175, 55, 0.85),
+        rgba(212, 175, 55, 0.32),
+        transparent
+      );
+    }
+
+    .floral-line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.78);
+      border-radius: 999px 999px 999px 0;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow:
+        -22px 0 0 -1px rgba(255, 255, 255, 0.72),
+        22px 0 0 -1px rgba(255, 255, 255, 0.72);
+    }
+
+    .abstract-ring {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(212, 175, 55, 0.10);
+      border-radius: 48% 52% 50% 50%;
+      pointer-events: none;
+    }
+
+    .ring-one {
+      top: -54px;
+      right: -60px;
+      transform: rotate(22deg);
+    }
+
+    .ring-two {
+      bottom: -72px;
+      left: -62px;
+      transform: rotate(-18deg);
+      border-color: rgba(178, 160, 230, 0.20);
+    }
+
+    .ambient-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.28);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+      pointer-events: none;
+    }
+
+    .dot-one {
+      top: 115px;
+      right: 34px;
+    }
+
+    .dot-two {
+      bottom: 126px;
+      left: 42px;
+      background: rgba(181, 171, 232, 0.42);
+      box-shadow: 0 0 18px rgba(181, 171, 232, 0.22);
+    }
+
+    .letter-text {
+      text-wrap: pretty;
+    }
+
+    @keyframes softFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @media (max-width: 380px) {
+      .main-title {
+        font-size: 1.95rem;
+        line-height: 2.05;
+      }
+
+      .letter-text {
+        font-size: 1.05rem;
+        line-height: 2.5;
+      }
+
+      .soft-card {
+        border-radius: 1.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Cover Screen -->
+  <section
+    id="cover"
+    class="fixed inset-0 z-50 flex min-h-screen items-center justify-center overflow-hidden px-6 transition-all duration-1000 ease-[cubic-bezier(.22,1,.36,1)]"
+  >
+    <div class="absolute inset-0 bg-ivory"></div>
+
+    <div class="absolute -top-20 right-1/2 h-72 w-72 translate-x-1/2 rounded-full bg-lavender/80 blur-3xl"></div>
+    <div class="absolute bottom-8 left-[-70px] h-56 w-56 rounded-full bg-lavenderSoft/90 blur-3xl"></div>
+    <div class="absolute top-24 right-[-70px] h-48 w-48 rounded-full bg-[#FFF0C7]/70 blur-3xl"></div>
+
+    <div class="crescent"></div>
+    <div class="ambient-dot dot-one"></div>
+    <div class="ambient-dot dot-two"></div>
+
+    <div class="relative z-10 w-full max-w-sm text-center">
+      <div class="mb-8 floral-line"></div>
+
+      <button
+        id="openLetter"
+        class="envelope-button w-full rounded-[2rem] px-7 py-8 text-center"
+        aria-label="Open personalized Eid letter"
+      >
+        <div class="envelope-icon"></div>
+
+        <span class="block font-nastaliq text-[1.18rem] leading-[2.3] text-ink">
+          کلیک بکە بۆ کردنەوەی نامە تایبەتەکەت ✉️
+        </span>
+
+        <span class="mt-3 block font-amiri text-xs tracking-[0.28em] text-gold/80">
+          DEN DESIGN
+        </span>
+      </button>
+
+      <div class="mt-8 floral-line"></div>
+    </div>
+  </section>
+
+  <!-- Personalized Letter -->
+  <main
+    id="letter"
+    class="letter-hidden relative min-h-screen overflow-hidden px-5 py-7 transition-all duration-1000 ease-[cubic-bezier(.22,1,.36,1)]"
+  >
+    <div class="absolute -top-24 right-[-60px] h-72 w-72 rounded-full bg-lavender/70 blur-3xl"></div>
+    <div class="absolute bottom-0 left-[-85px] h-72 w-72 rounded-full bg-[#FFF1CA]/60 blur-3xl"></div>
+    <div class="crescent"></div>
+    <div class="ambient-dot dot-one"></div>
+    <div class="ambient-dot dot-two"></div>
+
+    <section class="relative z-10 mx-auto flex min-h-[calc(100vh-3.5rem)] w-full max-w-md items-center justify-center">
+      <article class="soft-card relative w-full overflow-hidden rounded-[2.15rem] px-6 py-8 text-center">
+        <div class="abstract-ring ring-one"></div>
+        <div class="abstract-ring ring-two"></div>
+
+        <div class="relative z-10">
+          <div class="mb-6 floral-line"></div>
+
+          <p class="mb-1 font-amiri text-[0.72rem] tracking-[0.32em] text-gold/75">
+            عید الأضحى المبارک
+          </p>
+
+          <h1
+            id="greetingName"
+            class="main-title gold-text mb-7 font-nastaliq text-[2.25rem] font-bold leading-[2.15]"
+          >
+            ئازیزم گیان ✨
+          </h1>
+
+          <div class="mx-auto mb-7 h-px w-24 bg-gradient-to-l from-transparent via-gold/70 to-transparent"></div>
+
+          <p class="letter-text font-nastaliq text-[1.15rem] leading-[2.75] text-ink/85">
+            بەبۆنەی هاتنەوەی جەژنی قوربانی پیرۆزەوە، تایبەتترین و گەرمترین پیرۆزبایی خۆمم ئاڕاستەی جەنابت دەکەم.
+            هیوادارم ئەم جەژنە ببێتە مایەی خێر، تەندروستییەکی باش و بەدیهاتنی تەواوی ئاواتەکانت.
+            ساتەکانی تەمەنت لبڕێژ بن لە ئارامی و دڵخۆشی، و هەرەمیدەم لێوانلێو بێت لە سەرکەوتن.
+          </p>
+
+          <p class="mt-7 font-nastaliq text-[1.28rem] leading-[2.45] text-gold">
+            جەژنت پیرۆز بێت و هەمیشە لە جەژن و خۆشیدا بیت.
+          </p>
+
+          <div class="my-8 floral-line"></div>
+
+          <footer class="rounded-[1.4rem] border border-gold/20 bg-white/60 px-4 py-4 shadow-[0_10px_28px_rgba(120,100,65,0.07)]">
+            <p class="font-amiri text-sm text-muted">
+              لە لایەن:
+            </p>
+
+            <p class="mt-1 font-amiri text-lg font-bold text-ink">
+              ستافی <span class="text-gold">Den Design</span> 🤍
+            </p>
+          </footer>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const cover = document.getElementById("cover");
+    const letter = document.getElementById("letter");
+    const openLetterButton = document.getElementById("openLetter");
+    const greetingName = document.getElementById("greetingName");
+
+    function getNameFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get("name");
+
+      if (!name || name.trim() === "") {
+        return "ئازیزم";
+      }
+
+      return decodeURIComponent(name.trim());
+    }
+
+    function setDynamicGreetingName() {
+      const personName = getNameFromURL();
+      greetingName.textContent = `${personName} گیان ✨`;
+    }
+
+    function revealLetter() {
+      cover.classList.add("cover-hide");
+
+      setTimeout(() => {
+        cover.style.display = "none";
+        letter.classList.remove("letter-hidden");
+        letter.classList.add("letter-show");
+        letter.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 850);
+    }
+
+    setDynamicGreetingName();
+
+    openLetterButton.addEventListener("click", revealLetter);
+  </script>
+</body>
+</html>
